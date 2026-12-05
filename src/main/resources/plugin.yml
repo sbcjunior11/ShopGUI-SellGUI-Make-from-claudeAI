@@ -1,0 +1,35 @@
+name: LifestealShop
+version: '${project.version}'
+main: com.lifestealshop.LifestealShopPlugin
+api-version: '1.21'
+description: Premium custom GUI shop for Lifesteal SMP servers.
+depend: [Vault]
+softdepend: [Essentials, CMI, EconomyPlus, XConomy, TheNewEconomy]
+
+commands:
+  shop:
+    description: Open the Lifesteal shop.
+    usage: /shop [sell|sellall|reload|help|<category>]
+    aliases: [lsshop]
+
+permissions:
+  lifestealshop.use:
+    description: Open the shop and its categories.
+    default: true
+  lifestealshop.sell:
+    description: Use the sell menu.
+    default: true
+  lifestealshop.sellall:
+    description: Use /shop sellall.
+    default: true
+  lifestealshop.admin:
+    description: Reload the shop configuration.
+    default: op
+  lifestealshop.*:
+    description: All shop permissions.
+    default: op
+    children:
+      lifestealshop.use: true
+      lifestealshop.sell: true
+      lifestealshop.sellall: true
+      lifestealshop.admin: true

@@ -1,0 +1,166 @@
+# ============================================================================
+#  LifestealShop - main configuration
+#  Item prices and categories live in shop.yml. Run /shop reload after editing.
+#
+#  Colours: legacy codes (&a, &l ...) and hex (&#2ECC71) are both supported.
+#  Tip: avoid emoji - Minecraft's font cannot draw most of them. These symbols
+#  are safe:  >> « » ▶ ★ ❤ ✔ ✖ ◆
+# ============================================================================
+
+settings:
+  currency-prefix: "$"
+  currency-suffix: ""
+  # Shift-click buying/selling asks for confirmation first.
+  confirm-quick-transactions: true
+  # Amount bought with Shift + Left-Click (capped to the item's max stack size).
+  quick-buy-amount: 64
+  # Minimum time between transactions per player (stops auto-click spam).
+  click-cooldown-ms: 150
+  sounds: true
+  # /shop sellall and the Sell All button skip the hotbar unless this is true.
+  sell-all-include-hotbar: false
+  # If an item's sell price is higher than its buy price, lower it to the buy price
+  # (otherwise players could buy and resell to print money).
+  enforce-sell-below-buy: true
+
+lifesteal:
+  # MASTER SWITCH for heart items (items with 'heart: true' in shop.yml).
+  # Even when true, every heart item must define limit-per-player and/or
+  # cooldown-seconds, otherwise it refuses to load. Hearts can never be unlimited.
+  allow-heart-items: false
+
+gui:
+  main-title: "&8» &#2ECC71&lLifesteal Shop"
+  sell-title: "&8» &#2ECC71&lSell Items"
+  confirm-title: "&8» &#2ECC71&lConfirm Transaction"
+
+  # Glass used to build the frame. Any item material works.
+  border-material: BLACK_STAINED_GLASS_PANE
+  accent-material: GREEN_STAINED_GLASS_PANE
+  filler-material: BLACK_STAINED_GLASS_PANE
+
+  item-name-format: "&#2ECC71&l{name}"
+  premium-name-format: "&#FFD700&l{name}"
+  description-color: "&7"
+
+  buttons:
+    header:
+      material: PLAYER_HEAD
+      name: "&#2ECC71&l{player}"
+      lore:
+        - "&7Balance: &#FFD700{balance}"
+        - ""
+        - "&8Choose a category to start trading."
+    back:
+      material: ARROW
+      name: "&#2ECC71&l« Back"
+      lore: ["&7Return to the previous menu."]
+    close:
+      material: BARRIER
+      name: "&c&lClose"
+      lore: ["&7Close the shop."]
+    balance:
+      material: GOLD_INGOT
+      name: "&#FFD700&lYour Balance"
+      lore: ["&f{balance}"]
+    sell-menu:
+      material: HOPPER
+      name: "&#2ECC71&lSell Menu"
+      lore:
+        - "&7Drop items in and sell them"
+        - "&7for their configured price."
+        - ""
+        - "&#2ECC71▶ Click to open"
+    sell-all:
+      material: EMERALD
+      name: "&#FFD700&lSell All"
+      lore:
+        - "&7Sell every eligible item in"
+        - "&7your inventory at once."
+        - ""
+        - "&#FFD700▶ Click to sell"
+    prev-page:
+      material: SPECTRAL_ARROW
+      name: "&#2ECC71&l« Previous Page"
+      lore: ["&7Page &f{page}&7/&f{pages}"]
+    next-page:
+      material: SPECTRAL_ARROW
+      name: "&#2ECC71&lNext Page »"
+      lore: ["&7Page &f{page}&7/&f{pages}"]
+    confirm:
+      material: EMERALD_BLOCK
+      name: "&#2ECC71&l✔ CONFIRM"
+      lore: ["&7Complete this transaction."]
+    cancel:
+      material: REDSTONE_BLOCK
+      name: "&c&l✖ CANCEL"
+      lore: ["&7Go back without trading."]
+    sell-confirm:
+      material: EMERALD_BLOCK
+      name: "&#2ECC71&l✔ SELL ITEMS"
+      lore:
+        - "&7Items to sell: &f{count}"
+        - "&7Payout: &#FFD700{price}"
+        - ""
+        - "&8Items that cannot be sold stay here"
+        - "&8and are returned when you close."
+        - ""
+        - "&#2ECC71▶ Click to sell"
+
+  lore:
+    buy-price: "&8▶ &7Buy: &#2ECC71{price}"
+    sell-price: "&8▶ &7Sell: &#FFD700{price}"
+    buy-unavailable: "&8▶ &7Buy: &8Not for sale"
+    sell-unavailable: "&8▶ &7Sell: &8Cannot be sold"
+    owned: "&8▶ &7You own: &f{count}"
+    limit: "&8▶ &7Purchased: &f{used}&7/&f{limit}"
+    cooldown: "&8▶ &7Cooldown: &f{time}"
+    cooldown-active: "&8▶ &cAvailable again in &f{time}"
+    premium-tag: "&#FFD700★ Premium Item"
+    click-buy: "&#2ECC71Left-Click &7» Buy &fx1"
+    click-buy-quick: "&#2ECC71Shift + Left-Click &7» Buy &fx{amount}"
+    click-sell: "&#FFD700Right-Click &7» Sell &fx1"
+    click-sell-all: "&#FFD700Shift + Right-Click &7» Sell &fall"
+    locked: "&c✖ You don't have access to this item."
+    category-items: "&7Items: &f{count}"
+    category-open: "&#2ECC71▶ Click to browse"
+    category-locked: "&c✖ Locked"
+    page: "&7Page &f{page}&7/&f{pages}"
+    confirm-action-buy: "&7Action: &#2ECC71Buy"
+    confirm-action-sell: "&7Action: &#FFD700Sell"
+    confirm-amount: "&7Amount: &fx{amount}"
+    confirm-total: "&7Total: &#FFD700{price}"
+    confirm-balance: "&7Your balance: &f{balance}"
+
+messages:
+  prefix: "&8[&#2ECC71Shop&8] &r"
+  no-permission: "&cYou don't have permission to do that."
+  players-only: "&cThis command can only be used by players."
+  economy-unavailable: "&cThe economy is not available right now. Please try again shortly."
+  not-for-sale: "&cThat item cannot be purchased."
+  cannot-sell: "&cThat item cannot be sold."
+  item-locked: "&cYou don't have access to that item."
+  category-locked: "&cYou don't have access to that category."
+  not-enough-money: "&cYou need &f{price}&c but only have &f{balance}&c."
+  inventory-full: "&cNot enough inventory space for &f{amount}x {item}&c. Nothing was charged."
+  bought: "&aPurchased &f{amount}x {item} &afor &f{price}&a."
+  sold: "&aSold &f{amount}x {item} &afor &f{price}&a."
+  nothing-to-sell: "&cYou don't have any &f{item}&c to sell."
+  not-enough-items: "&cYou only have &f{have}x {item}&c."
+  sellall-empty: "&cYou have nothing sellable in your inventory."
+  sellall-result: "&aSold &f{count} &aitems for &f{price}&a."
+  sellall-line: "  &8- &7{amount}x &f{item} &8(&a{price}&8)"
+  sellall-more: "  &8... and {more} more item types"
+  sell-menu-empty: "&cThere is nothing sellable in the menu."
+  limit-reached: "&cYou have reached the purchase limit for &f{item}&c ({limit})."
+  cooldown: "&cYou can buy &f{item} &cagain in &f{time}&c."
+  transaction-failed: "&cThe transaction failed. You were not charged."
+  reloaded: "&aShop reloaded &7({categories} categories, {items} items)."
+  reload-failed: "&cReload failed: {error}"
+  unknown-subcommand: "&cUnknown option."
+  help-header: "&8&m      &r &#2ECC71&lShop Commands &8&m      "
+  help-open: "&#2ECC71/shop &8- &7Open the shop"
+  help-sell: "&#2ECC71/shop sell &8- &7Open the sell menu"
+  help-sellall: "&#2ECC71/shop sellall &8- &7Sell all eligible items"
+  help-reload: "&#2ECC71/shop reload &8- &7Reload the configuration"
+  help-help: "&#2ECC71/shop help &8- &7Show this help"

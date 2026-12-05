@@ -1,0 +1,258 @@
+# ============================================================================
+#  LifestealShop - shop.yml  (categories and items)
+#  Run /shop reload after editing.
+#
+#  ITEM OPTIONS
+#    buy / sell        Price. 0 or missing = not available in that direction. Negative = rejected.
+#    desc              Short description (string or list).
+#    name              Display name (defaults to the item id, prettified).
+#    material          Only needed when the item id is not a Material name.
+#    potion            Potion type for POTION / SPLASH_POTION (e.g. strong_healing).
+#    enabled           false hides the item.
+#    premium / glow    Gold name + enchant glow.
+#    permission        Extra permission required for this item.
+#    quick-amount      Amount for Shift + Left-Click (default: full stack).
+#    limit-per-player  Lifetime purchase cap per player (stored on the player).
+#    cooldown-seconds  Minimum time between purchases of this item per player.
+#    commands          Console commands run on purchase ({player}, {uuid}). Item is then
+#                      delivered by command, cannot be sold back, and is bought one at a time.
+#    heart: true       Marks a heart item. Needs lifesteal.allow-heart-items: true in config.yml
+#                      AND limit-per-player and/or cooldown-seconds.
+#
+#  Only plain, unmodified items can be sold: renamed, enchanted or damaged items are ignored.
+# ============================================================================
+
+categories:
+  weapons:
+    name: "&#2ECC71&lWeapons"
+    icon: DIAMOND_SWORD
+    slot: 20
+    title: "&8» &#2ECC71&lWeapons"
+    # permission: "lifestealshop.category.weapons"
+    description:
+      - "Blades, bows and everything"
+      - "you need to win a fight."
+    items:
+      IRON_SWORD: { buy: 150, sell: 22, desc: "A dependable iron blade." }
+      DIAMOND_SWORD: { buy: 650, sell: 95, desc: "Sharp, durable, deadly." }
+      NETHERITE_SWORD: { buy: 3800, sell: 560, premium: true, desc: "The finest blade money can buy." }
+      BOW: { buy: 120, sell: 18, desc: "Classic ranged weapon." }
+      CROSSBOW: { buy: 180, sell: 26, desc: "Hits hard from a distance." }
+      ARROW: { buy: 3, sell: 0.4, desc: "Ammunition for bows." }
+      SPECTRAL_ARROW: { buy: 8, sell: 1, desc: "Makes targets glow." }
+      SHIELD: { buy: 120, sell: 18, desc: "Block incoming blows." }
+      MACE: { buy: 6000, sell: 800, premium: true, enabled: false, desc: "Devastating smash attacks." }
+
+  armour:
+    name: "&#2ECC71&lArmour"
+    icon: DIAMOND_CHESTPLATE
+    slot: 21
+    title: "&8» &#2ECC71&lArmour"
+    # permission: "lifestealshop.category.armour"
+    description:
+      - "Protection for every"
+      - "budget and playstyle."
+    items:
+      IRON_HELMET: { buy: 120, sell: 18, desc: "Solid head protection." }
+      IRON_CHESTPLATE: { buy: 200, sell: 30, desc: "Reliable torso armour." }
+      IRON_LEGGINGS: { buy: 180, sell: 27, desc: "Sturdy leg armour." }
+      IRON_BOOTS: { buy: 100, sell: 15, desc: "Keeps your feet safe." }
+      DIAMOND_HELMET: { buy: 500, sell: 75, desc: "Strong, lightweight helmet." }
+      DIAMOND_CHESTPLATE: { buy: 800, sell: 120, desc: "Top-tier chest protection." }
+      DIAMOND_LEGGINGS: { buy: 700, sell: 105, desc: "Excellent leg protection." }
+      DIAMOND_BOOTS: { buy: 400, sell: 60, desc: "Durable diamond boots." }
+      NETHERITE_HELMET: { buy: 3000, sell: 450, premium: true, desc: "Fire-proof, knockback-resistant." }
+      NETHERITE_CHESTPLATE: { buy: 4800, sell: 700, premium: true, desc: "The ultimate chestplate." }
+      NETHERITE_LEGGINGS: { buy: 4200, sell: 630, premium: true, desc: "Elite leg protection." }
+      NETHERITE_BOOTS: { buy: 2400, sell: 360, premium: true, desc: "Elite foot protection." }
+
+  tools:
+    name: "&#2ECC71&lTools"
+    icon: DIAMOND_PICKAXE
+    slot: 22
+    title: "&8» &#2ECC71&lTools"
+    # permission: "lifestealshop.category.tools"
+    description:
+      - "Mine, chop, dig and fish"
+      - "with the right gear."
+    items:
+      IRON_PICKAXE: { buy: 120, sell: 18, desc: "Mines most ores." }
+      DIAMOND_PICKAXE: { buy: 450, sell: 65, desc: "Fast and durable." }
+      NETHERITE_PICKAXE: { buy: 2800, sell: 400, premium: true, desc: "The best pickaxe available." }
+      IRON_AXE: { buy: 100, sell: 15, desc: "Chops wood quickly." }
+      DIAMOND_AXE: { buy: 420, sell: 60, desc: "Fast logging and combat." }
+      DIAMOND_SHOVEL: { buy: 220, sell: 30, desc: "Digs through dirt in no time." }
+      FISHING_ROD: { buy: 60, sell: 9, desc: "Catch fish and treasure." }
+      SHEARS: { buy: 50, sell: 7, desc: "Cut wool and leaves." }
+      FLINT_AND_STEEL: { buy: 40, sell: 6, desc: "Light fires and portals." }
+      BUCKET: { buy: 40, sell: 6, desc: "Carry water or lava." }
+      WATER_BUCKET: { buy: 45, sell: 7, desc: "Essential for safety." }
+      LAVA_BUCKET: { buy: 90, sell: 14, desc: "Handle with care." }
+
+  food:
+    name: "&#2ECC71&lFood"
+    icon: COOKED_BEEF
+    slot: 23
+    title: "&8» &#2ECC71&lFood"
+    # permission: "lifestealshop.category.food"
+    description:
+      - "Keep your hunger bar full"
+      - "during long fights."
+    items:
+      COOKED_BEEF: { buy: 12, sell: 1.8, desc: "Hearty and filling." }
+      COOKED_PORKCHOP: { buy: 12, sell: 1.8, desc: "Rich in saturation." }
+      COOKED_CHICKEN: { buy: 9, sell: 1.4, desc: "A light, quick meal." }
+      COOKED_SALMON: { buy: 10, sell: 1.5, desc: "Fresh from the river." }
+      BREAD: { buy: 6, sell: 0.9, desc: "Simple and cheap." }
+      BAKED_POTATO: { buy: 5, sell: 0.8, desc: "Warm and filling." }
+      GOLDEN_CARROT: { buy: 20, sell: 3, desc: "Top saturation, great for potions." }
+      PUMPKIN_PIE: { buy: 14, sell: 2, desc: "Sweet and filling." }
+      CAKE: { buy: 40, sell: 6, desc: "A treat for celebrations." }
+      COOKIE: { buy: 2, sell: 0.3, desc: "A tiny snack." }
+      APPLE: { buy: 4, sell: 0.6, desc: "A crisp, healthy bite." }
+
+  potions:
+    name: "&#2ECC71&lPotions"
+    icon: POTION
+    slot: 24
+    title: "&8» &#2ECC71&lPotions"
+    # permission: "lifestealshop.category.potions"
+    description:
+      - "Brewed effects for"
+      - "fights and exploration."
+    items:
+      healing_ii: { material: POTION, potion: strong_healing, name: "Potion of Healing II", buy: 140, sell: 20, desc: "Restores health instantly." }
+      swiftness: { material: POTION, potion: swiftness, name: "Potion of Swiftness", buy: 90, sell: 12, desc: "Move faster for a while." }
+      strength: { material: POTION, potion: strength, name: "Potion of Strength", buy: 180, sell: 25, desc: "Hit harder in combat." }
+      regeneration: { material: POTION, potion: regeneration, name: "Potion of Regeneration", buy: 150, sell: 22, desc: "Heal steadily over time." }
+      fire_resistance: { material: POTION, potion: fire_resistance, name: "Potion of Fire Resistance", buy: 100, sell: 14, desc: "Immunity to fire and lava." }
+      splash_healing_ii: { material: SPLASH_POTION, potion: strong_healing, name: "Splash Potion of Healing II", buy: 170, sell: 25, desc: "Heal yourself and allies nearby." }
+      GLASS_BOTTLE: { buy: 3, sell: 0.4, desc: "For brewing your own." }
+
+  ores:
+    name: "&#2ECC71&lOres and Minerals"
+    icon: DIAMOND
+    slot: 29
+    title: "&8» &#2ECC71&lOres and Minerals"
+    # permission: "lifestealshop.category.ores"
+    description:
+      - "Ingots, gems and"
+      - "valuable minerals."
+    items:
+      COAL: { buy: 8, sell: 2, desc: "Fuel and crafting staple." }
+      COPPER_INGOT: { buy: 10, sell: 3, desc: "Useful for building." }
+      IRON_INGOT: { buy: 30, sell: 9, desc: "The backbone of crafting." }
+      GOLD_INGOT: { buy: 55, sell: 16, desc: "Valuable and versatile." }
+      REDSTONE: { buy: 6, sell: 1.8, desc: "Powers contraptions." }
+      LAPIS_LAZULI: { buy: 7, sell: 2, desc: "Used for enchanting." }
+      DIAMOND: { buy: 250, sell: 75, desc: "Rare and precious." }
+      EMERALD: { buy: 180, sell: 55, desc: "Trade currency of villagers." }
+      DIAMOND_BLOCK: { buy: 2250, sell: 675, premium: true, desc: "Nine diamonds in one block." }
+      NETHERITE_INGOT: { buy: 2600, sell: 780, premium: true, desc: "The strongest material." }
+
+  building:
+    name: "&#2ECC71&lBuilding Blocks"
+    icon: STONE_BRICKS
+    slot: 30
+    title: "&8» &#2ECC71&lBuilding Blocks"
+    # permission: "lifestealshop.category.building"
+    description:
+      - "Everything you need"
+      - "to build your base."
+    items:
+      STONE: { buy: 4, sell: 0.5, desc: "Smooth and sturdy." }
+      COBBLESTONE: { buy: 2, sell: 0.3, desc: "The classic building block." }
+      STONE_BRICKS: { buy: 5, sell: 0.7, desc: "Clean, castle-style walls." }
+      OAK_PLANKS: { buy: 3, sell: 0.4, desc: "Versatile wood planks." }
+      OAK_LOG: { buy: 6, sell: 0.9, desc: "Raw wood for crafting." }
+      GLASS: { buy: 6, sell: 0.9, desc: "Transparent windows." }
+      BRICKS: { buy: 8, sell: 1.2, desc: "Warm, traditional walls." }
+      SANDSTONE: { buy: 5, sell: 0.7, desc: "Desert-style blocks." }
+      DEEPSLATE_BRICKS: { buy: 8, sell: 1.2, desc: "Dark, modern look." }
+      QUARTZ_BLOCK: { buy: 25, sell: 4, desc: "Bright and elegant." }
+      OBSIDIAN: { buy: 45, sell: 7, desc: "Extremely blast resistant." }
+      TERRACOTTA: { buy: 6, sell: 0.9, desc: "Muted, earthy colour." }
+      WHITE_WOOL: { buy: 8, sell: 1.2, desc: "Soft and decorative." }
+
+  farming:
+    name: "&#2ECC71&lFarming"
+    icon: WHEAT
+    slot: 31
+    title: "&8» &#2ECC71&lFarming"
+    # permission: "lifestealshop.category.farming"
+    description:
+      - "Seeds, crops and"
+      - "everything to grow."
+    items:
+      WHEAT_SEEDS: { buy: 2, sell: 0.2, desc: "Plant to grow wheat." }
+      BEETROOT_SEEDS: { buy: 2, sell: 0.2, desc: "Plant to grow beetroot." }
+      PUMPKIN_SEEDS: { buy: 3, sell: 0.4, desc: "Plant to grow pumpkins." }
+      MELON_SEEDS: { buy: 3, sell: 0.4, desc: "Plant to grow melons." }
+      CARROT: { buy: 3, sell: 0.4, desc: "Plantable and edible." }
+      POTATO: { buy: 3, sell: 0.4, desc: "Plantable and edible." }
+      WHEAT: { buy: 4, sell: 0.6, desc: "Craft into bread." }
+      SUGAR_CANE: { buy: 4, sell: 0.6, desc: "Grows beside water." }
+      COCOA_BEANS: { buy: 5, sell: 0.7, desc: "Grows on jungle logs." }
+      BONE_MEAL: { buy: 5, sell: 0.7, desc: "Speeds up crop growth." }
+      OAK_SAPLING: { buy: 6, sell: 0.9, desc: "Grows into an oak tree." }
+      HAY_BLOCK: { buy: 36, sell: 5, desc: "Compact wheat storage." }
+
+  nether:
+    name: "&#2ECC71&lNether Items"
+    icon: NETHERRACK
+    slot: 32
+    title: "&8» &#2ECC71&lNether Items"
+    # permission: "lifestealshop.category.nether"
+    description:
+      - "Treasures and materials"
+      - "from the Nether."
+    items:
+      NETHERRACK: { buy: 1, sell: 0.1, desc: "Cheap building filler." }
+      SOUL_SAND: { buy: 4, sell: 0.6, desc: "Slows movement. Grows wart." }
+      GLOWSTONE_DUST: { buy: 10, sell: 1.5, desc: "Potion booster." }
+      NETHER_WART: { buy: 12, sell: 1.8, desc: "Base ingredient for potions." }
+      QUARTZ: { buy: 12, sell: 1.8, desc: "Crafting and building." }
+      BLAZE_ROD: { buy: 40, sell: 6, desc: "Brewing fuel." }
+      BLAZE_POWDER: { buy: 20, sell: 3, desc: "Fuels brewing stands." }
+      MAGMA_CREAM: { buy: 25, sell: 4, desc: "Brews fire resistance." }
+      CRYING_OBSIDIAN: { buy: 90, sell: 13, desc: "Respawn anchor material." }
+      GHAST_TEAR: { buy: 300, sell: 45, premium: true, desc: "Rare brewing ingredient." }
+      NETHERITE_SCRAP: { buy: 600, sell: 90, premium: true, desc: "Smelts into netherite." }
+      ANCIENT_DEBRIS: { buy: 700, sell: 100, premium: true, desc: "Rare ore from deep below." }
+
+  special:
+    name: "&#FFD700&lSpecial Items"
+    icon: NETHER_STAR
+    slot: 33
+    glow: true
+    title: "&8» &#FFD700&lSpecial Items"
+    # permission: "lifestealshop.category.special"
+    description:
+      - "Rare gear for the"
+      - "serious Lifesteal player."
+    items:
+      TOTEM_OF_UNDYING: { buy: 2500, sell: 350, premium: true, desc: "Cheat death once." }
+      GOLDEN_APPLE: { buy: 180, sell: 25, premium: true, desc: "Absorption and regeneration." }
+      ENCHANTED_GOLDEN_APPLE: { buy: 20000, premium: true, enabled: false, desc: "Disabled by default. Enable in shop.yml." }
+      ENDER_PEARL: { buy: 75, sell: 10, desc: "Teleport where you throw." }
+      EXPERIENCE_BOTTLE: { buy: 40, sell: 5, desc: "Instant experience." }
+      SHULKER_SHELL: { buy: 350, sell: 50, premium: true, desc: "Craft shulker boxes." }
+      NETHER_STAR: { buy: 10000, sell: 1500, premium: true, desc: "Dropped by the Wither." }
+      ELYTRA: { buy: 15000, sell: 2000, premium: true, enabled: false, desc: "Disabled by default. Enable in shop.yml." }
+      END_CRYSTAL: { buy: 2000, sell: 280, premium: true, enabled: false, desc: "Disabled by default. Enable in shop.yml." }
+      # ---- HEART ITEM (disabled by default) -------------------------------------
+      # 1) set lifesteal.allow-heart-items: true in config.yml
+      # 2) set enabled: true here
+      # 3) put the console command from YOUR Lifesteal plugin in 'commands'
+      # 4) keep limit-per-player / cooldown-seconds so hearts are never unlimited
+      heart:
+        material: RED_DYE
+        name: "&c&lHeart"
+        desc: ["Permanently gain an extra heart.", "Limited per player."]
+        enabled: false
+        heart: true
+        premium: true
+        buy: 50000
+        limit-per-player: 3
+        cooldown-seconds: 86400
+        commands: []   # e.g. - "yourplugin givehearts {player} 1"  (check your plugin's docs)
